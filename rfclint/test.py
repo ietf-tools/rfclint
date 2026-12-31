@@ -260,6 +260,12 @@ class Test_Extract(unittest.TestCase):
                              "--no-dup-detection", "--no-rng", "Tests/abnf.xml"],
                       "Results/extract_one.out", "Results/empty", None, None)
 
+    def test_extract_empty_name(self):
+        """An empty name uses the same output stream as an omitted name."""
+        check_process(self, [sys.executable, test_program, "--extract=xml", "--no-spell",
+                             "--no-dup-detection", "--no-rng", "Tests/extract-empty-name.xml"],
+                      "Results/extract_empty_name.out", "Results/empty", None, None)
+
     def test_extract_two(self):
         """ Try and extract an item which does not exist """
         check_process(self, [sys.executable, test_program, "--extract=abnf", "--no-spell",

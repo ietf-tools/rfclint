@@ -239,7 +239,7 @@ def main():
 
         needEOL = True
         for item in codeItems:
-            if "name" in item.attrib:
+            if item.get("name"):
                 with open(item.attrib["name"], 'w') as f:
                     f.write(item.text)
                     if len(item.text) > 0 and item.text[-1] != '\n':
